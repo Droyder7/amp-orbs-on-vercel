@@ -236,3 +236,7 @@ Deploy the project once first, so `daemon.orb-image` exists. The fake `ORB_TOKEN
 - **`No ready image in daemon.orb-image`:** Deploy the project to production to build the image.
 - **The thread waits at "Creating orb":** Check the `amp-orb-provider` daemon logs in the Vercel dashboard. Make sure no other provider uses the same token.
 - **Environment variable changes have no effect:** Daemons receive environment variables at deployment. Redeploy to production.
+
+## Northflank external production provider
+
+See [Northflank production deployment and migration](docs/northflank-provider.md) for moving the existing Amp registration without changing its Vercel Orb names.
