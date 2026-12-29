@@ -1,0 +1,44 @@
+[Unit]
+Description=Isolated Redu Amp Orb provider pilot
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=3
+
+[Service]
+Type=simple
+UnsetEnvironment=VERCEL_TOKEN VERCEL_OIDC_TOKEN VERCEL_OIDC_TOKEN_FILE VERCEL_CONTROL_TOKEN DEBUG_FETCH NODE_DEBUG NODE_OPTIONS
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+DynamicUser=yes
+StateDirectory=redu-orb-pilot
+StateDirectoryMode=0700
+Environment=HOME=/var/lib/redu-orb-pilot
+EnvironmentFile=/etc/redu-orb-pilot/config
+LoadCredential=amp-provider-token:/etc/redu-orb-pilot/amp-provider-token
+LoadCredential=vercel-token:/etc/redu-orb-pilot/vercel-token
+ExecStart=/opt/redu-orb/provider/redu/start
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=30
+KillMode=control-group
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+UMask=0077
+MemoryHigh=320M
+MemoryMax=448M
+CPUQuota=50%
+TasksMax=96
+LimitCORE=0
+IPAccounting=yes
+# Never persist untrusted CLI stderr or dispatch payloads on a shared host.
+StandardOutput=null
+StandardError=null
+# Manual start only; the pilot is not enabled at boot.

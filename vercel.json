@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": { "deploymentEnabled": { "redu-provider-pilot": false } },
   "outputDirectory": "public",
   "daemons": {
     "amp-orb-provider": {

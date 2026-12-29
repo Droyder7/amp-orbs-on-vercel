@@ -1,0 +1,6 @@
+# Non-secret values only. Replace every placeholder. With no valid, explicit
+# single disposable Orb ID the dispatcher denies all jobs, including delete.
+REDU_TEAM_ID=<owning-team-id>
+REDU_PROJECT_ID=<existing-sandbox-project-id>
+REDU_IMAGE_DIGEST=<ready-sha256-manifest-digest>
+REDU_ALLOWED_ORB=<exact-new-disposable-amp-orb-id>

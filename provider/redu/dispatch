@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+: "${STATE_DIRECTORY:?systemd state directory required}"
+exec /usr/bin/flock -n -E 75 --close "$STATE_DIRECTORY/dispatch.lock" /usr/bin/timeout -k 5s 270s /usr/bin/env node "$(dirname "$0")/dispatch.mjs"
