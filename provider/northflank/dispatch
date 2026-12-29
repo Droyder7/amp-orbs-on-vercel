@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+umask 077
+case "${ORB_ID-}" in amp-*) ;; *) exit 1;; esac
+case "$ORB_ID" in *[!a-z0-9-]*) exit 1;; esac
+test "${#ORB_ID}" -le 52
+
+exec /usr/bin/flock -n -E 75 --close "$STATE_DIRECTORY/$ORB_ID.lock" /usr/bin/timeout -k 5s 270s /usr/bin/env node /app/provider/northflank/dispatch.mjs

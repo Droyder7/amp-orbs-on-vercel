@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+umask 077
+export CREDENTIALS_DIRECTORY=/run/secrets
+export STATE_DIRECTORY=/tmp/amp-nf-pilot
+: "${REDU_TEAM_ID:?Vercel team required}" "${REDU_PROJECT_ID:?Vercel project required}" "${REDU_IMAGE_DIGEST:?Pinned Vercel image digest required}" "${NF_PROVIDER_OWNER_ID:?Stable provider ownership ID required}"
+export REDU_TEAM_ID REDU_PROJECT_ID REDU_IMAGE_DIGEST NF_PROVIDER_OWNER_ID
+export AMP_SKIP_UPDATE_CHECK=1
+mkdir -p "$STATE_DIRECTORY"
+AMP_ORB_PROVIDER_TOKEN=$(cat "$CREDENTIALS_DIRECTORY/amp-provider-token")
+test -n "$AMP_ORB_PROVIDER_TOKEN"
+export AMP_ORB_PROVIDER_TOKEN
+cd /app/provider
+exec ./node_modules/.bin/amp orb provider /app/provider/northflank/dispatch

@@ -243,3 +243,7 @@ The optional [Redu pilot runbook](docs/redu-provider-pilot.md) runs **only the
 control process** off Vercel. It uses a separate Amp registration, one disposable
 Orb and a pinned image in the same Sandbox project. It cannot adopt the
 production provider's sandboxes. The existing Vercel daemon stays OIDC-only.
+
+## Northflank external provider
+
+For an independently hosted multi-Orb listener, see [Northflank external provider](docs/northflank-provider.md). This does not alter the production Vercel daemon.
