@@ -236,3 +236,10 @@ Deploy the project once first, so `daemon.orb-image` exists. The fake `ORB_TOKEN
 - **`No ready image in daemon.orb-image`:** Deploy the project to production to build the image.
 - **The thread waits at "Creating orb":** Check the `amp-orb-provider` daemon logs in the Vercel dashboard. Make sure no other provider uses the same token.
 - **Environment variable changes have no effect:** Daemons receive environment variables at deployment. Redeploy to production.
+
+## Isolated external-provider pilot (Redu)
+
+The optional [Redu pilot runbook](docs/redu-provider-pilot.md) runs **only the
+control process** off Vercel. It uses a separate Amp registration, one disposable
+Orb and a pinned image in the same Sandbox project. It cannot adopt the
+production provider's sandboxes. The existing Vercel daemon stays OIDC-only.

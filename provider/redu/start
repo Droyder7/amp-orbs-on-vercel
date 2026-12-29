@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+umask 077
+: "${CREDENTIALS_DIRECTORY:?systemd credentials required}"
+AMP_ORB_PROVIDER_TOKEN=$(cat "$CREDENTIALS_DIRECTORY/amp-provider-token")
+test -n "$AMP_ORB_PROVIDER_TOKEN"
+export AMP_ORB_PROVIDER_TOKEN AMP_SKIP_UPDATE_CHECK=1
+cd /opt/redu-orb/provider
+exec ./node_modules/.bin/amp orb provider "$PWD/redu/dispatch"
